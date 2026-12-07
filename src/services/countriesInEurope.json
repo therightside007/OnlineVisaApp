@@ -1,0 +1,130 @@
+[{
+    "name": "Russia",
+    "abbreviation": "rus"
+}, {
+    "name": "Germany",
+    "abbreviation": "deu"
+}, {
+    "name": "France",
+    "abbreviation": "fra"
+}, {
+    "name": "Italy",
+    "abbreviation": "ita"
+}, {
+    "name": "Spain",
+    "abbreviation": "esp"
+}, {
+    "name": "Poland",
+    "abbreviation": "pol"
+}, {
+    "name": "Ukraine",
+    "abbreviation": "ukr"
+}, {
+    "name": "Romania",
+    "abbreviation": "rou"
+}, {
+    "name": "Netherlands",
+    "abbreviation": "nld"
+}, {
+    "name": "Belgium",
+    "abbreviation": "bel"
+}, {
+    "name": "Sweden",
+    "abbreviation": "swe"
+}, {
+    "name": "Czech Republic",
+    "abbreviation": "cze"
+}, {
+    "name": "Greece",
+    "abbreviation": "grc"
+}, {
+    "name": "Portugal",
+    "abbreviation": "prt"
+}, {
+    "name": "Hungary",
+    "abbreviation": "hun"
+}, {
+    "name": "Belarus",
+    "abbreviation": "blr"
+}, {
+    "name": "Austria",
+    "abbreviation": "aut"
+}, {
+    "name": "Switzerland",
+    "abbreviation": "che"
+}, {
+    "name": "Serbia",
+    "abbreviation": "srb"
+}, {
+    "name": "Bulgaria",
+    "abbreviation": "bgr"
+}, {
+    "name": "Denmark",
+    "abbreviation": "dnk"
+}, {
+    "name": "Slovakia",
+    "abbreviation": "svk"
+}, {
+    "name": "Finland",
+    "abbreviation": "fin"
+}, {
+    "name": "Norway",
+    "abbreviation": "nor"
+}, {
+    "name": "Ireland",
+    "abbreviation": "irl"
+}, {
+    "name": "Croatia",
+    "abbreviation": "hrv"
+}, {
+    "name": "Moldova",
+    "abbreviation": "mda"
+}, {
+    "name": "Bosnia Herzegovina",
+    "abbreviation": "bih"
+}, {
+    "name": "Albania",
+    "abbreviation": "alb"
+}, {
+    "name": "Lithuania",
+    "abbreviation": "ltu"
+}, {
+    "name": "Slovenia",
+    "abbreviation": "svn"
+}, {
+    "name": "North Macedonia",
+    "abbreviation": "mkd"
+}, {
+    "name": "Latvia",
+    "abbreviation": "lva"
+}, {
+    "name": "Estonia",
+    "abbreviation": "est"
+}, {
+    "name": "Luxembourg",
+    "abbreviation": "lux"
+}, {
+    "name": "Montenegro",
+    "abbreviation": "mne"
+}, {
+    "name": "Malta",
+    "abbreviation": "mlt"
+}, {
+    "name": "Iceland",
+    "abbreviation": "isl"
+}, {
+    "name": "Andorra",
+    "abbreviation": "and"
+}, {
+    "name": "Liechtenstein",
+    "abbreviation": "lie"
+}, {
+    "name": "Monaco",
+    "abbreviation": "mco"
+}, {
+    "name": "San Marino",
+    "abbreviation": "smr"
+}, {
+    "name": "Holy See",
+    "abbreviation": "vat"
+}]

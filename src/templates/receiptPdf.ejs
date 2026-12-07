@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receipt</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik&family=Saira+Extra+Condensed&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0px;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: Rubik, sans-serif;
+      }
+
+      p {
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #7b7b8e;
+        font-size: 18px;
+      }
+
+      .text-dark {
+        color: #000 !important;
+      }
+
+      .text-bold {
+        font-weight: 700;
+      }
+
+      .mt-0 {
+        margin-top: 0px;
+      }
+
+      .mb-0 {
+        margin-bottom: 0px;
+      }
+
+      .mb-1 {
+        margin-bottom: 0.5rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        position: relative;
+        width: 855.6px;
+        height: 1210.2px;
+        padding: 20px !important;
+        box-sizing: border-box;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header > .logo {
+        height: 40px;
+        width: auto;
+      }
+
+      .header > .qrcode {
+        height: 90px;
+        width: auto;
+      }
+
+      .billing-content {
+        margin-bottom: 4rem;
+      }
+
+      .transaction-content {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1.5px solid #ccc;
+        margin-top: 5px;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" style="padding: 25px">
+      <div class="header">
+        <img src="{{ logoUrl }}" class="logo" />
+        <img src="{{ qrcodeUrl }}" class="qrcode" />
+      </div>
+      <div class="content">
+        <p class="mb-0">Date: {{ createdAt }}</p>
+        <h2 class="mt-0">RECEIPT {{ receiptId }}</h2>
+        <div class="billing-content">
+          <p class="mb-1">Billed to: {{ corpName }}</p>
+          <p class="mb-1">{{ address }}</p>
+          <p class="mb-1">{{ city }}</p>
+          <p class="mb-1">{{ country }}</p>
+        </div>
+        <div class="transaction-container">
+          <div class="transaction-content mb-2" style="padding-top: 15px">
+            <div class="transaction-left-content">
+              {{#if isDeduction}}
+              {{#if isApplication}}
+              <p class="mb-1 text-dark text-bold">Application Details</p>
+              <p class="mb-1">Given Name: {{ firstName }}</p>
+              <p class="mb-1">Surname: {{ lastName }}</p>
+              <p class="mb-1">Passport No: {{ passportNumber }}</p>
+              <p class="mb-1">Submitted Date: {{ submittedDate }}</p>
+              {{/if}}
+              <p class="mb-1 text-bold">Reason of Deduction</p>
+              {{/if}}
+              <p>{{ note }}</p>
+            </div>
+            <div class="transaction-right-content">
+              <p>Previous Credit ({{ currency }})</p>
+              <p class="text-dark text-bold mb-1">
+                {{ previousCredit }} {{ currency }}
+              </p>
+              {{#if isDeduction }}
+              <p>Deducted Amount</p>
+              {{else}}
+              <p>Total Paid</p>
+              {{/if}}
+              <p class="text-dark text-bold mb-1">
+                {{ totalPaid }} {{ currency }}
+              </p>
+              <p>Available Credit</p>
+              <p class="text-dark text-bold mb-1">
+                {{ totalCredit }} {{ currency }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <h3 class="mb-1">Thank you</h3>
+        <a href="https://iranvisa.online">www.iranvisa.online</a>
+      </div>
+    </div>
+  </body>
+</html>

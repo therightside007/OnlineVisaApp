@@ -1,0 +1,195 @@
+<html>
+  <head>
+    <style>
+      html,
+      body {
+        margin: 0px;
+        -webkit-print-color-adjust: exact;
+      }
+      * {
+        font-family: sans-serif;
+      }
+      .container {
+        max-width: 900px;
+        border: 1px solid #ccc;
+      }
+      .header {
+        padding: 25px;
+        text-align: center;
+        background-color: #fbfbfb;
+      }
+      .header-logo {
+        width: 180px;
+        height: 50px;
+      }
+      .content {
+        padding: 10px 20px;
+      }
+      .footer {
+        padding: 10px 20px;
+        background-color: #fbfbfb;
+      }
+      .footer-logo {
+        height: 30px;
+      }
+      .footer-text {
+        color: #898989;
+      }
+      .d-inline-block {
+        display: inline-block;
+      }
+      .mw-180 {
+        min-width: 180px;
+      }
+      .mw-150 {
+        min-width: 150px;
+      }
+      .text-bold {
+        font-weight: bold;
+      }
+      .mb-1 {
+        margin-bottom: 1rem;
+      }
+      .mb-2 {
+        margin-bottom: 2rem;
+      }
+      .mt-1 {
+        margin-top: 1rem;
+        margin-bottom: 0rem;
+      }
+      .mr-1 {
+        margin-right: 1rem;
+      }
+      .my-0 {
+        margin-top: 0.2rem;
+        margin-bottom: 0.2rem;
+      }
+      .p-2 {
+        padding: 2rem;
+      }
+      .text-size-18 {
+        font-size: 18px;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #12126e;
+        text-decoration: none;
+        color: #fafafa !important;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .btn:hover,
+      .btn:focus {
+        text-decoration: none;
+      }
+      .clearfix {
+        overflow: auto;
+      }
+      .clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+      .float-left {
+        float: left;
+      }
+      .float-right {
+        float: right;
+      }
+      .vertical-center {
+        vertical-align: middle;
+      }
+      .direction-flight {
+        width: 30px;
+        height: 30px;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #080834;
+      }
+      .table thead th {
+        background-color: #12126e;
+        color: #fafafa;
+        border: 1px solid #080834;
+      }
+      .table thead th,
+      .table tbody td {
+        text-align: center;
+        font-weight: bold;
+        padding: 8px;
+      }
+      td > p {
+        margin: 0.25rem;
+      }
+      .note {
+        white-space: pre;
+      }
+      .iranair {
+        margin-top: -7px;
+        height: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img class="header-logo" src="{{ logoUrl }}" />
+      </div>
+      <div class="content">
+        <h1>Important Flight Delay Update</h1>
+        <p>Dear {{ name }}</p>
+        <p>
+          We're reaching out to inform you of a change in your flight schedule.
+          Please find the flight details below:
+        </p>
+        <ul>
+          <li>Booking Reference Number: {{ referenceNo }}</li>
+          <li>Departure Flight Number: {{ departFlightNo }}</li>
+          <li>Departure From: {{ departFlightDepartCity }} ({{ departFlightDepartCode }})</li>
+          <li>Departure To: {{ departFlightArrivalCity }} ({{ departFlightArrivalCode }})</li>
+          <li>Departure Time: {{ departFlightDepartDate }}</li>
+        </ul>
+        {{#if isReturnWay}}
+        <ul>
+          <li>Arrival Flight Number: {{ arrivalFlightNo }}</li>
+          <li>Arrival From: {{ arrivalFlightDepartCity }} ({{ arrivalFlightDepartCode }})</li>
+          <li>Arrival To: {{ arrivalFlightArrivalCity }} ({{ arrivalFlightArrivalCode }})</li>
+          <li>Arrival Departure Time: {{ arrivalFlightDepartDate }}</li>
+        </ul>
+        {{/if}}
+        <p class="note">{{ note }}</p>
+        <p>
+          Please note that your flight is now rescheduled for the time mentioned
+          above. Ensure you plan your airport arrival accordingly, considering
+          security checks and other pre-flight procedures.
+        </p>
+        <p>
+          If you have any inquiries or require assistance regarding this delay,
+          please don't hesitate to contact the travel agency or company that
+          handled your booking.
+        </p>
+        <p>
+          We understand the importance of your travel plans and apologize for
+          any inconvenience this change may cause.
+        </p>
+        <p>Thank you,</p>
+        <p>IrFlight</p>
+      </div>
+      <div class="footer">
+        <div>
+          <img class="footer-logo" src="{{ logoUrl }}" />
+        </div>
+        <p class="footer-text">
+          This email may contain confidential information intended solely for
+          the recipient. If you have received this email in error, please notify
+          the sender immediately and delete it from you system.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

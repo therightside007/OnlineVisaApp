@@ -1,0 +1,467 @@
+<html>
+  <head>
+    <style>
+      html,
+      body {
+        margin: 0px;
+        -webkit-print-color-adjust: exact;
+      }
+      * {
+        font-family: sans-serif;
+      }
+      .container {
+        max-width: 900px;
+        border: 1px solid #ccc;
+      }
+      .header {
+        padding: 25px;
+        text-align: center;
+        background-color: #fbfbfb;
+      }
+      .header-logo {
+        width: 150px;
+        height: 50px;
+      }
+      .content {
+        padding: 10px 20px;
+      }
+      .footer {
+        padding: 10px 20px;
+        background-color: #fbfbfb;
+      }
+      .footer-logo {
+        height: 30px;
+      }
+      .footer-text {
+        color: #898989;
+      }
+      .d-inline-block {
+        display: inline-block;
+      }
+      .mw-180 {
+        min-width: 180px;
+      }
+      .mw-150 {
+        min-width: 150px;
+      }
+      .text-bold {
+        font-weight: bold;
+      }
+      .mb-1 {
+        margin-bottom: 1rem;
+      }
+      .mb-2 {
+        margin-bottom: 2rem;
+      }
+      .mt-1 {
+        margin-top: 1rem;
+        margin-bottom: 0rem;
+      }
+      .mr-1 {
+        margin-right: 1rem;
+      }
+      .my-0 {
+        margin-top: 0.2rem;
+        margin-bottom: 0.2rem;
+      }
+      .p-2 {
+        padding: 2rem;
+      }
+      .text-size-18 {
+        font-size: 18px;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #12126e;
+        text-decoration: none;
+        color: #fafafa !important;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .btn:hover,
+      .btn:focus {
+        text-decoration: none;
+      }
+      .clearfix {
+        overflow: auto;
+      }
+      .clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+      .float-left {
+        float: left;
+      }
+      .float-right {
+        float: right;
+      }
+      .vertical-center {
+        vertical-align: middle;
+      }
+      .direction-flight {
+        width: 30px;
+        height: 30px;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #080834;
+      }
+      .table thead th {
+        background-color: #12126e;
+        color: #fafafa;
+        border: 1px solid #080834;
+      }
+      .table thead th,
+      .table tbody td {
+        text-align: center;
+        font-weight: bold;
+        padding: 8px;
+      }
+      td > p {
+        margin: 0.25rem;
+      }
+      .iranair {
+        margin-top: -7px;
+        height: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img class="header-logo" src="{{ logoUrl }}" />
+      </div>
+      <div class="content">
+        <h1>Your Flight Booking Confirmed!</h1>
+        <div class="mb-1">
+          <p class="d-inline-block my-0 mw-180">E-Ticket Itinerary</p>
+          <p class="d-inline-block my-0 text-bold">PNR: {{ pnr }}</p>
+        </div>
+        <p>Dear {{ firstName }}, {{ lastName }}</p>
+        <div class="departure-details mb-1">
+          <p class="text-bold text-size-18 my-0">Your booking details:</p>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Departure</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ departFlightDepartCode }} {{ departFlightDepartCity }}
+            </p>
+            <p class="d-inline-block my-0">{{ departFlightDepartDateTime }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Arrival</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ departFlightArrivalCode }} {{ departFlightArrivalCity }}
+            </p>
+            <p class="d-inline-block my-0">{{ departFlightArrivalDateTime }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Duration</p>
+            <p class="d-inline-block my-0 mw-150">{{ departFlightDuration }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Check-in</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ departCheckInDateTimeStr }}
+            </p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">No of passenger</p>
+            <p class="d-inline-block my-0 mw-150">
+              <span class="d-inline-block mr-1">Adult: {{ adults }}</span>
+              {{#if childs}}
+              <span class="d-inline-block mr-1">Child: {{ childs }}</span>
+              {{/if}}
+              {{#if infants}}
+              <span class="d-inline-block mr-1">Infant: {{ infants }}</span>
+              {{/if}}
+              {{#if seniors}}
+              <span class="d-inline-block mr-1">Senior: {{ seniors }}</span>
+              {{/if}}
+              {{#if youths}}
+              <span class="d-inline-block mr-1">Youth: {{ youths }}</span>
+              {{/if}}
+            </p>
+          </div>
+          {{#if departExtraBaggages}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Extra bags</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ departExtraBaggages }} x 10 KG
+            </p>
+          </div>
+          {{/if}}
+          {{#if departSpecialService}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Special Service</p>
+            <p class="d-inline-block my-0 mw-150">Wheelchair</p>
+          </div>
+          {{/if}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Flight No</p>
+            <p class="d-inline-block my-0 mw-150">{{ departFlightNo }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Aircraft</p>
+            <p class="d-inline-block my-0 mw-150">{{ departFlightModel }}</p>
+          </div>
+        </div>
+        {{#if isReturnWay}}
+        <div class="arrival-details mb-0">
+          <p class="text-bold text-size-18 my-0">Return details:</p>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Departure</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ arrivalFlightDepartCode }} {{ arrivalFlightDepartCity }}
+            </p>
+            <p class="d-inline-block my-0">{{ arrivalFlightDepartDateTime }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Arrival</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ arrivalFlightArrivalCode }} {{ arrivalFlightArrivalCity }}
+            </p>
+            <p class="d-inline-block my-0">
+              {{ arrivalFlightArrivalDateTime }}
+            </p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Duration</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ arrivalFlightDuration }}
+            </p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Check-in</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ arrivalCheckInDateTimeStr }}
+            </p>
+          </div>
+          {{#if arrivalExtraBaggages}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Extra bags</p>
+            <p class="d-inline-block my-0 mw-150">
+              {{ arrivalExtraBaggages }} x 10 KG
+            </p>
+          </div>
+          {{/if}}
+          {{#if arrivalSpecialService}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Special Service</p>
+            <p class="d-inline-block my-0 mw-150">Wheelchair</p>
+          </div>
+          {{/if}}
+          <div>
+            <p class="d-inline-block my-0 mw-180">Flight No</p>
+            <p class="d-inline-block my-0 mw-150">{{ arrivalFlightNo }}</p>
+          </div>
+          <div>
+            <p class="d-inline-block my-0 mw-180">Aircraft</p>
+            <p class="d-inline-block my-0 mw-150">{{ arrivalFlightModel }}</p>
+          </div>
+        </div>
+        {{/if}}
+        {{#if isNote}}
+        <p class="mt-1">{{ note }}</p>
+        {{/if}}
+        <div class="text-center p-2">
+          <a class="btn" href="{{ ticketUrl }}" target="_blank"
+            >Download your Ticket</a
+          >
+        </div>
+        <div class="depart-flight-content mb-2">
+          <div class="inline-block btn">OUTBOUND TRIP</div>
+          <div class="clearfix">
+            <div class="float-left">
+              <img
+                class="direction-flight vertical-center mr-1"
+                src="{{ departFlightUrl }}"
+              />
+              <p
+                class="d-inline-block text-bold vertical-center mr-1"
+                style="margin-top: 0px; margin-bottom: 0px"
+              >
+                {{ departFlightDepartCity }} - {{ departFlightArrivalCity }} on
+                {{ departFlightDepartDate }}
+              </p>
+              <p class="d-inline-block vertical-center">
+                {{ departFlightCabinClass }}
+              </p>
+            </div>
+            <div class="float-right">
+              <p class="d-inline-block text-bold vertical-center mr-1">
+                Check-in
+              </p>
+              <p class="d-inline-block vertical-center">{{ paidDate }}</p>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Flight No</th>
+                <th>Passenger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <p>{{ departFlightDepartTime }}</p>
+                  <p>
+                    {{ departFlightDepartCity }} ({{ departFlightDepartCode }})
+                  </p>
+                </td>
+                <td>
+                  <p>{{ departFlightArrivalTime }}</p>
+                  <p>
+                    {{ departFlightArrivalCity }} ({{
+                      departFlightArrivalCode
+                    }})
+                  </p>
+                </td>
+                <td>
+                  <p>{{ departFlightNo }}</p>
+                  <img class="iranair" src="{{ iranairUrl }}" />
+                </td>
+                <td>
+                  <p class="d-inline-block mr-1">Adult: {{ adults }}</p>
+                  {{#if childs}}
+                  <p class="d-inline-block mr-1">Child: {{ childs }}</p>
+                  {{/if}}
+                  {{#if infants}}
+                  <p class="d-inline-block">Infant: {{ infants }}</p>
+                  {{/if}}
+                  {{#if seniors}}
+                  <p class="d-inline-block">Senior: {{ seniors }}</p>
+                  {{/if}}
+                  {{#if youths}}
+                  <p class="d-inline-block">Youth: {{ youths }}</p>
+                  {{/if}}
+                </td>
+              </tr>
+              {{#if departExtraBaggages}}
+              <tr>
+                <td>Extra Baggage</td>
+                <td>{{ departExtraBaggages }} x 10 KG</td>
+                <td colspan="2"></td>
+              </tr>
+              {{/if}}
+            </tbody>
+          </table>
+        </div>
+        {{#if isReturnWay}}
+        <div class="arrival-flight-content mb-2">
+          <div class="inline-block btn">INBOUND TRIP</div>
+          <div class="clearfix">
+            <div class="float-left">
+              <img
+                class="direction-flight vertical-center mr-1"
+                src="{{ arrivalFlightUrl }}"
+              />
+              <p
+                class="d-inline-block text-bold vertical-center mr-1"
+                style="margin-top: 0px; margin-bottom: 0px"
+              >
+                {{ arrivalFlightDepartCity }} -
+                {{ arrivalFlightArrivalCity }} on {{ arrivalFlightDepartDate }}
+              </p>
+              <p class="d-inline-block vertical-center">
+                {{ arrivalFlightCabinClass }}
+              </p>
+            </div>
+            <div class="float-right">
+              <p class="d-inline-block text-bold vertical-center mr-1">
+                Check-in
+              </p>
+              <p class="d-inline-block vertical-center">{{ paidDate }}</p>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Flight No</th>
+                <th>Passenger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <p>{{ arrivalFlightDepartTime }}</p>
+                  <p>
+                    {{ arrivalFlightDepartCity }} ({{
+                      arrivalFlightDepartCode
+                    }})
+                  </p>
+                </td>
+                <td>
+                  <p>{{ arrivalFlightArrivalTime }}</p>
+                  <p>
+                    {{ arrivalFlightArrivalCity }} ({{
+                      arrivalFlightArrivalCode
+                    }})
+                  </p>
+                </td>
+                <td>
+                  <p>{{ arrivalFlightNo }}</p>
+                  <img class="iranair" src="{{ iranairUrl }}" />
+                </td>
+                <td>
+                  <p class="d-inline-block mr-1">Adult: {{ adults }}</p>
+                  {{#if childs}}
+                  <p class="d-inline-block mr-1">Child: {{ childs }}</p>
+                  {{/if}}
+                  {{#if infants}}
+                  <p class="d-inline-block">Infant: {{ infants }}</p>
+                  {{/if}}
+                  {{#if seniors}}
+                  <p class="d-inline-block">Senior: {{ seniors }}</p>
+                  {{/if}}
+                  {{#if youths}}
+                  <p class="d-inline-block">Youth: {{ youths }}</p>
+                  {{/if}}
+                </td>
+              </tr>
+              {{#if arrivalExtraBaggages}}
+              <tr>
+                <td>Extra Baggage</td>
+                <td>{{ arrivalExtraBaggages }} x 10 KG</td>
+                <td colspan="2"></td>
+              </tr>
+              {{/if}}
+            </tbody>
+          </table>
+        </div>
+        {{/if}}
+        {{#if note}}
+        <p style="white-space: pre-wrap">{{ note }}</p>
+        {{/if}}
+        <p>{{ companyName }}</p>
+        <p>
+          Please take a moment to review the provided information to ensure its
+          accuracy. If you notice any discrepancies or have any specific
+          requirements, kindly reach out to our customer support team at support
+          @irflight.online immediately, and we will be more than happy to assist
+          you.
+        </p>
+      </div>
+      <div class="footer">
+        <div>
+          <img class="footer-logo" src="{{ logoUrl }}" />
+        </div>
+        <p class="footer-text">
+          This email may contain confidential information intended solely for
+          the recipient. If you have received this email in error, please notify
+          the sender immediately and delete it from you system.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

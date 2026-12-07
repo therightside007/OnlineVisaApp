@@ -1,0 +1,118 @@
+<html>
+  <head>
+    <style>
+      * {
+        font-family: sans-serif;
+      }
+      p {
+        margin: 0px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: #444444;
+      }
+      .container {
+        max-width: 965px;
+        margin: auto;
+        padding: 0 2rem;
+      }
+      .header {
+        padding: 2rem;
+        background: #f5f5f5;
+        text-align: center;
+      }
+      .logo {
+        max-width: 100px;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        padding: 1rem 1.5rem;
+      }
+      .my-2 {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .my-3 {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .mb-2 {
+        margin-bottom: 1.5rem;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .download_btn {
+        background: #0bae6b;
+        color: #fafafa !important;
+        display: inline-block;
+        padding: 1rem 2rem;
+        font-size: 20px;
+        text-decoration: none;
+      }
+      .footer {
+        padding: 1.5rem 1.5rem;
+        background: #f5f5f5;
+        color: #898989;
+      }
+      .footer_logo {
+        max-width: 70px;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="{{ logoUrl }}" class="logo" />
+      </div>
+      <div class="content">
+        <h1 class="mb-2">Your Application was received successfully.</h1>
+        <p class="mb-2">
+          Your application has been submitted successfully and is currently
+          being processed with the reference number {{ applicationId }}.
+        </p>
+        <p>Number of Applicants: {{ applicants }}</p>
+        <!-- <p>Paid amount: {{ amount }} {{ currency }}</p> -->
+        <p>Submitted Date: {{ submittedDate }}</p>
+        {{#if isAgent}}
+        <p class="my-2">
+          To obtain a copy of the submitted application form, please refer to
+          the attached document or download it using the button below.
+        </p>
+        <div class="text-center my-3">
+          <a class="download_btn" href="{{ downloadLink }}" download
+            >Download</a
+          >
+        </div>
+        {{/if}}
+
+        <h2>What Next?</h2>
+        <p class="mb-2">
+          No further action is required on your part. We will keep you informed
+          of the status of your application through email and SMS within 3 - 5
+          working days for Authorisation code or 10 working days for Visa
+          application.
+        </p>
+        <p class="mb-2">
+          Thank you for choosing our services. If you have any further queries,
+          please do not hesitate to
+          <a href="{{ contactUsLink }}">contact us</a>.
+        </p>
+        <p>Kind regards</p>
+        <p>iranvisa.online</p>
+      </div>
+      <div class="footer">
+        <img src="{{ logoUrl }}" class="footer_logo" />
+        <p>
+          This email may contain confidential information intended solely for
+          the recipient. If you have received this email in error, please notify
+          the sender immediately and delete it from your system.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

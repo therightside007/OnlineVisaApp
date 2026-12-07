@@ -1,0 +1,191 @@
+<html>
+  <head>
+    <style>
+      * {
+        font-family: sans-serif;
+      }
+      p {
+        margin: 0px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: #444444;
+      }
+      .container {
+        max-width: 965px;
+        margin: auto;
+        padding: 0 2rem;
+      }
+      .header {
+        padding: 2rem;
+        background: #f5f5f5;
+        text-align: center;
+      }
+      .logo {
+        max-width: 100px;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        padding: 1rem 1.5rem;
+      }
+      .my-2 {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .my-3 {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .mb-2 {
+        margin-bottom: 1.5rem;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .download_btn {
+        background: #0bae6b;
+        color: #fafafa !important;
+        display: inline-block;
+        padding: 1rem 2rem;
+        font-size: 20px;
+        text-decoration: none;
+      }
+      .footer {
+        padding: 1.5rem 1.5rem;
+        background: #f5f5f5;
+        color: #898989;
+      }
+      .footer_logo {
+        max-width: 70px;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1.5rem;
+      }
+      .green-circle-number {
+        display: inline-block;
+        background: #6bff68;
+        padding: 0px;
+        width: 28px;
+        text-align: center;
+        border: 1px solid #333;
+        border-radius: 50px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+      }
+      .credit {
+        display: inline-block;
+        padding: 0px 10px;
+        background: #6bff68;
+        border: 1px solid #333;
+      }
+      .circle-number {
+        display: inline-block;
+        background: #f0f0f0;
+        padding: 0px;
+        width: 28px;
+        text-align: center;
+        border: 1px solid #333;
+        border-radius: 50px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+      }
+      .promo1-code {
+        display: inline-block;
+        padding: 0px 10px;
+        background: #f0f0f0;
+        border: 1px solid #333;
+      }
+      .redemption-area {
+        padding: 15px 20px;
+        background: #f0f0f0;
+        margin-bottom: 20px;
+      }
+      .promo-code {
+        display: inline-block;
+        padding: 0px 10px;
+        background: #0053f3;
+        border: 1px solid #333;
+        color: #fafafa;
+      }
+      .text-bold {
+        font-weight: bold;
+      }
+      .text-under {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="{{ logoUrl }}" class="logo" />
+      </div>
+      <div class="content">
+        <h1 class="mb-2">Your Referral Credit Update!</h1>
+        <p class="mb-2">Hi {{ clientName }}</p>
+        <p class="mb-2">
+          We are excited to inform you that your referral credit has been
+          successfully updated.
+        </p>
+        <div class="mb-2">
+          <p>
+            <span class="green-circle-number">✔</span> New Credit Amount:
+            <span class="credit">{{ credit }}</span>
+          </p>
+        </div>
+        <div class="mb-2">
+          <p class="text-bold">How it works:</p>
+          <p>
+            Your credit has been increased due to a successful checkout by
+            someone who used the referral link you shared. This reflects the
+            value of your contribution, and we appreciate your active
+            participation in our referral program.
+          </p>
+        </div>
+        <div class="redemption-area">
+          <p class="text-bold">Redeeming Your Credit:</p>
+          <p>
+            To redeem your credit please apply the following code during the
+            checkout process.
+          </p>
+          <p>
+            Redemption Code: <span class="promo-code">{{ promoCode }}</span>
+          </p>
+        </div>
+        <div class="mb-2">
+          <p>
+            You can check your current credit balance at any time by following
+          </p>
+          <p>
+            <span class="circle-number">1</span>Click on the following link:
+            {{ checkBalanceUrl }}
+          </p>
+          <p><span class="circle-number">2</span>Enter your email address.</p>
+          <p>
+            <span class="circle-number">3</span>Input the following your secret
+            code: <span class="promo1-code">{{ promoCode }}</span>
+          </p>
+          <p>
+            <span class="circle-number">4</span>You will then be able to view
+            your available credit balance.
+          </p>
+        </div>
+        <p class="mb-2">
+          Thank you for choosing our services. If you have any further queries,
+          please do not hesitate to
+          <a href="{{ contactUsLink }}">contact us</a>.
+        </p>
+        <p>iranvisa.online</p>
+      </div>
+      <div class="footer">
+        <img src="{{ logoUrl }}" class="footer_logo" />
+        <p>
+          This email may contain confidential information intended solely for
+          the recipient. If you have received this email in error, please notify
+          the sender immediately and delete it from your system.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

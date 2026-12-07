@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receipt</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik&family=Saira+Extra+Condensed&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0px;
+        -webkit-print-color-adjust: exact;
+      }
+
+      * {
+        font-family: Rubik, sans-serif;
+      }
+
+      p {
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #7b7b8e;
+        font-size: 18px;
+      }
+
+      .text-dark {
+        color: #000 !important;
+      }
+
+      .text-bold {
+        font-weight: 700;
+      }
+
+      .mt-0 {
+        margin-top: 0px;
+      }
+
+      .mb-0 {
+        margin-bottom: 0px;
+      }
+
+      .mb-1 {
+        margin-bottom: 0.5rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        position: relative;
+        width: 793px;
+        height: 1210px;
+        padding: 30px 40px;
+        /* border: 1px solid; */
+        box-sizing: border-box;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header > .logo {
+        height: 40px;
+        width: auto;
+      }
+
+      .header > .qrcode {
+        height: 90px;
+        width: auto;
+      }
+
+      .billing-content {
+        margin-bottom: 3rem;
+      }
+
+      .booking-main-info {
+        display: flex;
+        align-items: flex-start;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      .booking-main-info > img {
+        width: 30px;
+        margin-top: 2px;
+      }
+
+      .booking-main-info > ul {
+        margin: 0px;
+        list-style: none;
+        padding-left: 15px;
+      }
+
+      .booking-main-info > ul > li {
+        line-height: 1.7;
+        font-weight: bold;
+      }
+
+      .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #cccccc;
+      }
+
+      .order-table > thead {
+        text-align: left;
+        color: #fafafa;
+        background-color: #647286 !important;
+      }
+
+      .order-table > thead th {
+        background-color: #647286 !important;
+        border: 1px solid #cccccc;
+      }
+
+      .order-table th,
+      .order-table td {
+        padding: 8px 20px;
+        font-weight: bold;
+      }
+
+      .departure-time,
+      .arrival-time {
+        color: #004fea;
+      }
+
+      .order-table td span {
+        color: #1c3e57;
+        line-height: 2;
+      }
+
+      .passenger {
+        display: inline-block;
+        margin-right: 20px;
+        color: #1c3e57;
+      }
+
+      .amount-section {
+        display: flex;
+        margin-top: 15px;
+        justify-content: flex-end;
+        align-items: center;
+        font-weight: bold;
+      }
+
+      .amount {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 2px;
+        color: #ffffff;
+        background-color: #0047ff !important;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        width: 100%;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="{{ logoUrl }}" class="logo" />
+        <img src="{{ qrcodeUrl }}" class="qrcode" />
+      </div>
+      <div class="content">
+        <p class="mb-0">Date: {{ createdAt }}</p>
+        <h2 class="mt-0">RECEIPT {{ receiptId }}</h2>
+        <div class="billing-content">
+          <p class="mb-1">Billed to: {{ corpName }}</p>
+          <p class="mb-1">{{ address }}</p>
+          <p class="mb-1">{{ city }}</p>
+          <p class="mb-1">{{ country }}</p>
+        </div>
+        <div class="transaction-container">
+          <div class="start-flight-section">
+            <div class="booking-main-info">
+              <img src="{{ departureLogo }}" />
+              <ul>
+                <li>Departure on {{ departureDate }}</li>
+              </ul>
+            </div>
+            <table class="order-table">
+              <thead style="background-color: #647286">
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Passenger</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <p class="departure-time">{{ fromDepartureTime }}</p>
+                    <span>{{ from }}</span>
+                  </td>
+                  <td>
+                    <p class="arrival-time">{{ fromArrivalTime }}</p>
+                    <span>{{ to }}</span>
+                  </td>
+                  <td>
+                    {{#if adults}}
+                    <span class="passenger">Adult: {{ adults }}</span>
+                    {{/if}}
+                    {{#if children}}
+                    <span class="passenger">Child: {{ children }}</span>
+                    {{/if}}
+                    {{#if infants}}
+                    <span class="passenger">Infant: {{ infants }}</span>
+                    {{/if}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {{#if isRoundTrip}}
+          <div class="return-flight-section">
+            <div class="booking-main-info">
+              <img src="{{ landingLogo }}" />
+              <ul>
+                <li>Return on {{ returnDate }}</li>
+              </ul>
+            </div>
+            <table class="order-table">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Passenger</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <p class="departure-time">{{ toDepartureTime }}</p>
+                    <span>{{ to }}</span>
+                  </td>
+                  <td>
+                    <p class="arrival-time">{{ toArrivalTime }}</p>
+                    <span>{{ from }}</span>
+                  </td>
+                  <td>
+                    {{#if adults}}
+                    <span class="passenger">Adult: {{ adults }}</span>
+                    {{/if}}
+                    {{#if children}}
+                    <span class="passenger">Child: {{ children }}</span>
+                    {{/if}}
+                    {{#if infants}}
+                    <span class="passenger">Infant: {{ infants }}</span>
+                    {{/if}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {{/if}}
+          <div class="amount-section">
+            <div>
+              Total: &nbsp;
+              <span class="amount" style="background-color: #0047ff"
+                >${{ totalAmount }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <h3 class="mb-1">Thank you</h3>
+        <a href="https://iranvisa.online">www.iranvisa.online</a>
+      </div>
+    </div>
+  </body>
+</html>

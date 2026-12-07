@@ -1,0 +1,987 @@
+[
+  {
+    "name": "Afghanistan",
+    "abbreviation": "afg",
+    "status": false
+  },
+  {
+    "name": "Albania",
+    "abbreviation": "alb",
+    "status": true
+  },
+  {
+    "name": "Algeria",
+    "abbreviation": "dza",
+    "status": true
+  },
+  {
+    "name": "Andorra",
+    "abbreviation": "and",
+    "status": true
+  },
+  {
+    "name": "Angola",
+    "abbreviation": "ago",
+    "status": true
+  },
+  {
+    "name": "Antigua and Barbuda",
+    "abbreviation": "atg",
+    "status": true
+  },
+  {
+    "name": "Argentina",
+    "abbreviation": "arg",
+    "status": true
+  },
+  {
+    "name": "Armenia",
+    "abbreviation": "arm",
+    "status": true
+  },
+  {
+    "name": "Australia",
+    "abbreviation": "aus",
+    "status": true
+  },
+  {
+    "name": "Austria",
+    "abbreviation": "aut",
+    "status": true
+  },
+  {
+    "name": "Azerbaijan",
+    "abbreviation": "aze",
+    "status": true
+  },
+  {
+    "name": "Bahamas",
+    "abbreviation": "bhs",
+    "status": true
+  },
+  {
+    "name": "Bahrain",
+    "abbreviation": "bhr",
+    "status": true
+  },
+  {
+    "name": "Bangladesh",
+    "abbreviation": "bgd",
+    "status": true
+  },
+  {
+    "name": "Barbados",
+    "abbreviation": "brb",
+    "status": true
+  },
+  {
+    "name": "Belarus",
+    "abbreviation": "blr",
+    "status": true
+  },
+  {
+    "name": "Belgium",
+    "abbreviation": "bel",
+    "status": true
+  },
+  {
+    "name": "Belize",
+    "abbreviation": "blz",
+    "status": true
+  },
+  {
+    "name": "Benin",
+    "abbreviation": "ben",
+    "status": true
+  },
+  {
+    "name": "Bhutan",
+    "abbreviation": "btn",
+    "status": true
+  },
+  {
+    "name": "Bnamein",
+    "abbreviation": "bna",
+    "status": true
+  },
+  {
+    "name": "Bolivia",
+    "abbreviation": "bol",
+    "status": true
+  },
+  {
+    "name": "Bosnia and Herzegovina",
+    "abbreviation": "bih",
+    "status": true
+  },
+  {
+    "name": "Botswana",
+    "abbreviation": "bwa",
+    "status": true
+  },
+  {
+    "name": "Brazil",
+    "abbreviation": "bra",
+    "status": true
+  },
+  {
+    "name": "Brunei Darussalam",
+    "abbreviation": "brn",
+    "status": true
+  },
+  {
+    "name": "Bulgaria",
+    "abbreviation": "bgr",
+    "status": true
+  },
+  {
+    "name": "Burkina Faso",
+    "abbreviation": "bfa",
+    "status": true
+  },
+  {
+    "name": "Burma (Myanmar)",
+    "abbreviation": "mmr",
+    "status": true
+  },
+  {
+    "name": "Burundi",
+    "abbreviation": "bdi",
+    "status": true
+  },
+  {
+    "name": "Cabo Verde",
+    "abbreviation": "cpv",
+    "status": true
+  },
+  {
+    "name": "Cambodia",
+    "abbreviation": "khm",
+    "status": true
+  },
+  {
+    "name": "Cameroon",
+    "abbreviation": "cmr",
+    "status": true
+  },
+  {
+    "name": "Canada",
+    "abbreviation": "can",
+    "status": true
+  },
+  {
+    "name": "Central African Republic",
+    "abbreviation": "caf",
+    "status": true
+  },
+  {
+    "name": "Chad",
+    "abbreviation": "tcd",
+    "status": true
+  },
+  {
+    "name": "Chile",
+    "abbreviation": "chl",
+    "status": true
+  },
+  {
+    "name": "China",
+    "abbreviation": "chn",
+    "status": true
+  },
+  {
+    "name": "Colombia",
+    "abbreviation": "col",
+    "status": true
+  },
+  {
+    "name": "Comoros",
+    "abbreviation": "com",
+    "status": true
+  },
+  {
+    "name": "Congo",
+    "abbreviation": "cog",
+    "status": true
+  },
+  {
+    "name": "Congo, Democrat Rep. (Zaire)",
+    "abbreviation": "cod",
+    "status": true
+  },
+  {
+    "name": "Costa Rica",
+    "abbreviation": "cri",
+    "status": true
+  },
+  {
+    "name": "Croatia",
+    "abbreviation": "hrv",
+    "status": true
+  },
+  {
+    "name": "Cuba",
+    "abbreviation": "cub",
+    "status": true
+  },
+  {
+    "name": "Cyprus",
+    "abbreviation": "cyp",
+    "status": true
+  },
+  {
+    "name": "Czech",
+    "abbreviation": "cze",
+    "status": true
+  },
+  {
+    "name": "Denmark",
+    "abbreviation": "dnk",
+    "status": true
+  },
+  {
+    "name": "Djibouti",
+    "abbreviation": "dji",
+    "status": true
+  },
+  {
+    "name": "Dominica",
+    "abbreviation": "dma",
+    "status": true
+  },
+  {
+    "name": "Ecuador",
+    "abbreviation": "ecu",
+    "status": true
+  },
+  {
+    "name": "Egypt",
+    "abbreviation": "egy",
+    "status": true
+  },
+  {
+    "name": "El Salvador",
+    "abbreviation": "slv",
+    "status": true
+  },
+  {
+    "name": "Equatorial Guinea",
+    "abbreviation": "gnq",
+    "status": true
+  },
+  {
+    "name": "Eritrea",
+    "abbreviation": "eri",
+    "status": true
+  },
+  {
+    "name": "Estonia",
+    "abbreviation": "est",
+    "status": true
+  },
+  {
+    "name": "Ethiopia",
+    "abbreviation": "eth",
+    "status": true
+  },
+  {
+    "name": "Fiji",
+    "abbreviation": "fji",
+    "status": true
+  },
+  {
+    "name": "Finland",
+    "abbreviation": "fin",
+    "status": true
+  },
+  {
+    "name": "France",
+    "abbreviation": "fra",
+    "status": true
+  },
+  {
+    "name": "Gabon",
+    "abbreviation": "gab",
+    "status": true
+  },
+  {
+    "name": "Gambia",
+    "abbreviation": "gmb",
+    "status": true
+  },
+  {
+    "name": "Georgia",
+    "abbreviation": "geo",
+    "status": true
+  },
+  {
+    "name": "Germany",
+    "abbreviation": "deu",
+    "status": true
+  },
+  {
+    "name": "Ghana",
+    "abbreviation": "gha",
+    "status": true
+  },
+  {
+    "name": "Greece",
+    "abbreviation": "grc",
+    "status": true
+  },
+  {
+    "name": "Grenada",
+    "abbreviation": "grd",
+    "status": true
+  },
+  {
+    "name": "Guatemala",
+    "abbreviation": "gtm",
+    "status": true
+  },
+  {
+    "name": "Guinea",
+    "abbreviation": "gin",
+    "status": true
+  },
+  {
+    "name": "Guinea-Bissau",
+    "abbreviation": "gnb",
+    "status": true
+  },
+  {
+    "name": "Guyana",
+    "abbreviation": "guy",
+    "status": true
+  },
+  {
+    "name": "Haiti",
+    "abbreviation": "hti",
+    "status": true
+  },
+  {
+    "name": "Honduras",
+    "abbreviation": "hnd",
+    "status": true
+  },
+  {
+    "name": "Hong Kong",
+    "abbreviation": "hkg",
+    "status": true
+  },
+  {
+    "name": "Hungary",
+    "abbreviation": "hun",
+    "status": true
+  },
+  {
+    "name": "Iceland",
+    "abbreviation": "isl",
+    "status": true
+  },
+  {
+    "name": "India",
+    "abbreviation": "ind",
+    "status": true
+  },
+  {
+    "name": "Indonesia",
+    "abbreviation": "idn",
+    "status": true
+  },
+  {
+    "name": "Iran",
+    "abbreviation": "irn",
+    "status": true
+  },
+  {
+    "name": "Iraq",
+    "abbreviation": "irq",
+    "status": true
+  },
+  {
+    "name": "Ireland",
+    "abbreviation": "irl",
+    "status": true
+  },
+  {
+    "name": "Italy",
+    "abbreviation": "ita",
+    "status": true
+  },
+  {
+    "name": "Ivory Coast",
+    "abbreviation": "civ",
+    "status": true
+  },
+  {
+    "name": "Jamaica",
+    "abbreviation": "jam",
+    "status": true
+  },
+  {
+    "name": "Japan",
+    "abbreviation": "jpn",
+    "status": true
+  },
+  {
+    "name": "Jordan",
+    "abbreviation": "jor",
+    "status": true
+  },
+  {
+    "name": "Kazakhstan",
+    "abbreviation": "kaz",
+    "status": true
+  },
+  {
+    "name": "Kenya",
+    "abbreviation": "ken",
+    "status": true
+  },
+  {
+    "name": "Kiribati",
+    "abbreviation": "kir",
+    "status": true
+  },
+  {
+    "name": "Knameya",
+    "abbreviation": "kna",
+    "status": true
+  },
+  {
+    "name": "Korea, Democratic People Rep.",
+    "abbreviation": "prk",
+    "status": true
+  },
+  {
+    "name": "Korea, Republic of",
+    "abbreviation": "kor",
+    "status": true
+  },
+  {
+    "name": "Kosovo",
+    "abbreviation": "rks",
+    "status": true
+  },
+  {
+    "name": "Kuwait",
+    "abbreviation": "kwt",
+    "status": true
+  },
+  {
+    "name": "Kyrgyzstan",
+    "abbreviation": "kgz",
+    "status": true
+  },
+  {
+    "name": "Laos",
+    "abbreviation": "lao",
+    "status": true
+  },
+  {
+    "name": "Latvia",
+    "abbreviation": "lva",
+    "status": true
+  },
+  {
+    "name": "Lebanon",
+    "abbreviation": "lbn",
+    "status": true
+  },
+  {
+    "name": "Lesotho",
+    "abbreviation": "lso",
+    "status": true
+  },
+  {
+    "name": "Liberia",
+    "abbreviation": "lbr",
+    "status": true
+  },
+  {
+    "name": "Libyan Arab Jamahiriya",
+    "abbreviation": "lby",
+    "status": true
+  },
+  {
+    "name": "Liechtnamestein",
+    "abbreviation": "lie",
+    "status": true
+  },
+  {
+    "name": "Lithuania",
+    "abbreviation": "ltu",
+    "status": true
+  },
+  {
+    "name": "Luxemburg",
+    "abbreviation": "lux",
+    "status": true
+  },
+  {
+    "name": "Macedonia",
+    "abbreviation": "mkd",
+    "status": true
+  },
+  {
+    "name": "Madagascar",
+    "abbreviation": "mdg",
+    "status": true
+  },
+  {
+    "name": "Malawi",
+    "abbreviation": "mwi",
+    "status": true
+  },
+  {
+    "name": "Malaysia",
+    "abbreviation": "mys",
+    "status": true
+  },
+  {
+    "name": "Maldives",
+    "abbreviation": "mdv",
+    "status": true
+  },
+  {
+    "name": "Mali",
+    "abbreviation": "mli",
+    "status": true
+  },
+  {
+    "name": "Malta",
+    "abbreviation": "mlt",
+    "status": true
+  },
+  {
+    "name": "Marshall Islands",
+    "abbreviation": "mhl",
+    "status": true
+  },
+  {
+    "name": "Mauritania",
+    "abbreviation": "mrt",
+    "status": true
+  },
+  {
+    "name": "Mauritius",
+    "abbreviation": "mus",
+    "status": true
+  },
+  {
+    "name": "Mexico",
+    "abbreviation": "mex",
+    "status": true
+  },
+  {
+    "name": "Moldavia",
+    "abbreviation": "mda",
+    "status": true
+  },
+  {
+    "name": "Monaco",
+    "abbreviation": "mco",
+    "status": true
+  },
+  {
+    "name": "Mongolia",
+    "abbreviation": "mng",
+    "status": true
+  },
+  {
+    "name": "Montenegro",
+    "abbreviation": "mne",
+    "status": true
+  },
+  {
+    "name": "Morocco",
+    "abbreviation": "mar",
+    "status": true
+  },
+  {
+    "name": "Mozambique",
+    "abbreviation": "moz",
+    "status": false
+  },
+  {
+    "name": "Namibia",
+    "abbreviation": "nam",
+    "status": true
+  },
+  {
+    "name": "Nauru",
+    "abbreviation": "nru",
+    "status": true
+  },
+  {
+    "name": "Nepal",
+    "abbreviation": "npl",
+    "status": true
+  },
+  {
+    "name": "Netherlands",
+    "abbreviation": "nld",
+    "status": true
+  },
+  {
+    "name": "New Zealand",
+    "abbreviation": "nzl",
+    "status": true
+  },
+  {
+    "name": "Nicaragua",
+    "abbreviation": "nic",
+    "status": true
+  },
+  {
+    "name": "Niger",
+    "abbreviation": "ner",
+    "status": true
+  },
+  {
+    "name": "Nigeria",
+    "abbreviation": "nga",
+    "status": true
+  },
+  {
+    "name": "Norway",
+    "abbreviation": "nor",
+    "status": true
+  },
+  {
+    "name": "Oman",
+    "abbreviation": "omn",
+    "status": true
+  },
+  {
+    "name": "Pakistan",
+    "abbreviation": "pak",
+    "status": true
+  },
+  {
+    "name": "Palau",
+    "abbreviation": "plw",
+    "status": true
+  },
+  {
+    "name": "Panama",
+    "abbreviation": "pan",
+    "status": true
+  },
+  {
+    "name": "Papua New Guinea",
+    "abbreviation": "png",
+    "status": true
+  },
+  {
+    "name": "Paraguay",
+    "abbreviation": "pry",
+    "status": true
+  },
+  {
+    "name": "Peru",
+    "abbreviation": "per",
+    "status": true
+  },
+  {
+    "name": "Philippines",
+    "abbreviation": "phl",
+    "status": true
+  },
+  {
+    "name": "Poland",
+    "abbreviation": "pol",
+    "status": true
+  },
+  {
+    "name": "Portugal",
+    "abbreviation": "prt",
+    "status": true
+  },
+  {
+    "name": "Qatar",
+    "abbreviation": "qat",
+    "status": true
+  },
+  {
+    "name": "Romania",
+    "abbreviation": "rou",
+    "status": true
+  },
+  {
+    "name": "Russia",
+    "abbreviation": "rus",
+    "status": true
+  },
+  {
+    "name": "Rwanda",
+    "abbreviation": "rwa",
+    "status": true
+  },
+  {
+    "name": "Saint Lucia",
+    "abbreviation": "lca",
+    "status": true
+  },
+  {
+    "name": "Saint Vincnamet and the Grnameadines",
+    "abbreviation": "vct",
+    "status": true
+  },
+  {
+    "name": "Samoa",
+    "abbreviation": "wsm",
+    "status": true
+  },
+  {
+    "name": "San Marino",
+    "abbreviation": "smr",
+    "status": true
+  },
+  {
+    "name": "Sao Tome and Principe",
+    "abbreviation": "stp",
+    "status": true
+  },
+  {
+    "name": "Saudi Arabia",
+    "abbreviation": "sau",
+    "status": true
+  },
+  {
+    "name": "Senegal",
+    "abbreviation": "sen",
+    "status": true
+  },
+  {
+    "name": "Serbia",
+    "abbreviation": "srb",
+    "status": true
+  },
+  {
+    "name": "Seychelles",
+    "abbreviation": "syc",
+    "status": true
+  },
+  {
+    "name": "Sierra Leone",
+    "abbreviation": "sle",
+    "status": true
+  },
+  {
+    "name": "Singapore",
+    "abbreviation": "sgp",
+    "status": true
+  },
+  {
+    "name": "Slovakia",
+    "abbreviation": "svk",
+    "status": true
+  },
+  {
+    "name": "Slovenia",
+    "abbreviation": "svn",
+    "status": true
+  },
+  {
+    "name": "Snameegal",
+    "abbreviation": "sname",
+    "status": true
+  },
+  {
+    "name": "Solomon Islands",
+    "abbreviation": "slb",
+    "status": true
+  },
+  {
+    "name": "Somalia",
+    "abbreviation": "som",
+    "status": true
+  },
+  {
+    "name": "South Africa",
+    "abbreviation": "zaf",
+    "status": true
+  },
+  {
+    "name": "South Sudan",
+    "abbreviation": "ssd",
+    "status": true
+  },
+  {
+    "name": "Spain",
+    "abbreviation": "esp",
+    "status": true
+  },
+  {
+    "name": "Sri Lanka",
+    "abbreviation": "lka",
+    "status": true
+  },
+  {
+    "name": "Sudan",
+    "abbreviation": "sdn",
+    "status": true
+  },
+  {
+    "name": "Suriname",
+    "abbreviation": "sur",
+    "status": true
+  },
+  {
+    "name": "Swaziland",
+    "abbreviation": "swz",
+    "status": true
+  },
+  {
+    "name": "Sweden",
+    "abbreviation": "swe",
+    "status": true
+  },
+  {
+    "name": "Switzerland",
+    "abbreviation": "che",
+    "status": true
+  },
+  {
+    "name": "Syria",
+    "abbreviation": "syr",
+    "status": true
+  },
+  {
+    "name": "Tajikistan",
+    "abbreviation": "tjk",
+    "status": true
+  },
+  {
+    "name": "Tanzania",
+    "abbreviation": "tza",
+    "status": true
+  },
+  {
+    "name": "Thailand",
+    "abbreviation": "tha",
+    "status": true
+  },
+  {
+    "name": "Timor-Leste",
+    "abbreviation": "tls",
+    "status": true
+  },
+  {
+    "name": "Togo",
+    "abbreviation": "tgo",
+    "status": true
+  },
+  {
+    "name": "Tonga",
+    "abbreviation": "ton",
+    "status": true
+  },
+  {
+    "name": "Trinidad",
+    "abbreviation": "tto",
+    "status": true
+  },
+  {
+    "name": "Tunisia",
+    "abbreviation": "tun",
+    "status": true
+  },
+  {
+    "name": "Turkey",
+    "abbreviation": "tur",
+    "status": true
+  },
+  {
+    "name": "Turkmenistan",
+    "abbreviation": "tkm",
+    "status": true
+  },
+  {
+    "name": "Tuvalu",
+    "abbreviation": "tuv",
+    "status": true
+  },
+  {
+    "name": "Uganda",
+    "abbreviation": "uga",
+    "status": true
+  },
+  {
+    "name": "Ukraine",
+    "abbreviation": "ukr",
+    "status": true
+  },
+  {
+    "name": "United Arab Emirates",
+    "abbreviation": "are",
+    "status": true
+  },
+  {
+    "name": "United Kingdom",
+    "abbreviation": "gbr",
+    "status": true
+  },
+  {
+    "name": "United States of America",
+    "abbreviation": "usa",
+    "status": true
+  },
+  {
+    "name": "Uruguay",
+    "abbreviation": "ury",
+    "status": true
+  },
+  {
+    "name": "Uzbekistan",
+    "abbreviation": "uzb",
+    "status": true
+  },
+  {
+    "name": "Vanuatu",
+    "abbreviation": "vut",
+    "status": true
+  },
+  {
+    "name": "Venezuela",
+    "abbreviation": "vname",
+    "status": true
+  },
+  {
+    "name": "Vietnam",
+    "abbreviation": "vnm",
+    "status": true
+  },
+  {
+    "name": "XXA",
+    "abbreviation": "xxa",
+    "status": true
+  },
+  {
+    "name": "XXB",
+    "abbreviation": "xxb",
+    "status": true
+  },
+  {
+    "name": "XXXB",
+    "abbreviation": "x3b",
+    "status": true
+  },
+  {
+    "name": "Yemen",
+    "abbreviation": "yem",
+    "status": true
+  },
+  {
+    "name": "Zambia",
+    "abbreviation": "zmb",
+    "status": true
+  },
+  {
+    "name": "Zimbabwe",
+    "abbreviation": "zwe",
+    "status": true
+  }
+]

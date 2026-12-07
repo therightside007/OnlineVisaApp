@@ -1,0 +1,84 @@
+<html>
+  <head>
+    <style>
+      html,
+      body {
+        margin: 0px;
+        -webkit-print-color-adjust: exact;
+      }
+      * {
+        font-family: sans-serif;
+      }
+      .container {
+        max-width: 900px;
+        border: 1px solid #ccc;
+      }
+      .header {
+        padding: 25px;
+        text-align: center;
+        background-color: #fbfbfb;
+      }
+      .header-logo {
+        width: 150px;
+        height: 50px;
+      }
+      .content {
+        padding: 10px 20px;
+      }
+      .footer {
+        padding: 10px 20px;
+        background-color: #fbfbfb;
+      }
+      .footer-logo {
+        height: 30px;
+      }
+      .footer-text {
+        color: #898989;
+      }
+      .payment-link {
+        background: #fdffae;
+        padding: 15px;
+      }
+      .p-1 {
+        padding: 1rem;
+      }
+      .mb-1 {
+        margin-top: 0.5rem;
+        margin-bottom: 0rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img class="header-logo" src="{{ logoUrl }}" />
+      </div>
+      <div class="content">
+        <h1>Yasin Booking Received</h1>
+        <p>Booking Date: {{ bookingDate }}</p>
+        <h3>Payment Link:</h3>
+        <div class="payment-link">{{ paymentLink }}</div>
+        <div class="p-1">
+          <p class="mb-1">No of passengers: {{ passengerCount }}</p>
+          <p class="mb-1">Adult: {{ adultCount }}</p>
+          <p class="mb-1">Children: {{ childCount }}</p>
+          <p class="mb-1">Infant: {{ infantCount }}</p>
+          <p class="mb-1">Cabin Type: {{ cabinType }}</p>
+          <p class="mb-1">From: {{ from }}</p>
+          <p class="mb-1">To: {{ to }}</p>
+          <p class="mb-1">Departure Time: {{ departureTime }}</p>
+        </div>
+      </div>
+      <div class="footer">
+        <div>
+          <img class="footer-logo" src="{{ logoUrl }}" />
+        </div>
+        <p class="footer-text">
+          This email may contain confidential information intended solely for
+          the recipient. If you have received this email in error, please notify
+          the sender immediately and delete it from you system.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

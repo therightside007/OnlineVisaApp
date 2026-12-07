@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik&family=Saira+Extra+Condensed&display=swap"
+    rel="stylesheet">
+    <style>
+        * {
+            font-family: Rubik, sans-serif;
+        }
+        .container {
+            padding: 30px 40px;
+            position: relative;
+            width: 855.6px;
+            height: 1210.2px;
+            border: 1px solid #ccc;
+        }
+        .header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+        .left-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo {
+            height: 80px;
+            border: 1px solid #ccc;
+            margin-right: 20px;
+        }
+        .company-name {
+            font-weight: bold;
+            font-size: 25px;
+        }
+        .right-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .qr-code {
+            height: 90px;
+            border: 1px solid #ccc;
+            margin-bottom: 8px;
+        }
+        .paid-icon {
+            width: 90px;
+            margin-bottom: 8px;
+        }
+        p {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.5;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        .content {
+            margin-top: -75px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="left-header">
+                <img src="{{logoUrl}}" alt="logo" class="logo"/>
+                <p class="company-name">{{companyName}}</p>
+            </div>
+            <div class="right-header">
+                <img src="{{qrCodeUrl}}" alt="qrCode" class="qr-code"/>
+                <img src="{{paidIconUrl}}" alt="paidIcon" class="paid-icon"/>
+                <p>{{paidDate}}</p>
+            </div>
+        </div>
+        <div class="content">
+            <div style="margin-bottom: 30px">
+                <p class="bold">Invoice number: {{invoiceNo}}</p>
+                <p class="bold">Date of Issue: {{issuedDate}}</p>
+            </div>
+            <div>
+                <p class="bold">Billed to:</p>
+                <p>{{clientName}}</p>
+                <p>{{clientPhone}}</p>
+                <p>{{clientEmail}}</p>
+            </div>
+            <div style="display: flex; justify-content: flex-end">
+                <div>
+                    <p>Total Paid</p>
+                    <p class="bold">{{currencySymbol}}{{amount}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik&family=Saira+Extra+Condensed&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Rubik", sans-serif;
+        font-family: "Saira Extra Condensed", sans-serif;
+      }
+
+      body {
+        margin: 0px;
+      }
+
+      .pdf-container {
+        height: 100vh;
+        max-width: calc(100vh * 0.70744);
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #879196;
+        position: relative;
+        padding: 8px;
+      }
+
+      .header .corp-map {
+        position: absolute;
+        left: calc(50% - 80px);
+        width: 160px;
+        height: 150px;
+        z-index: 1;
+      }
+
+      .header .left-header,
+      .header .right-header {
+        z-index: 2;
+      }
+
+      .header .left-header .left-top-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .header .left-header .corp-logo {
+        height: 62px;
+        margin-top: 2px;
+        margin-right: 20px;
+      }
+
+      .header .left-header h3.corp-brand {
+        font-size: 18px;
+        line-height: 1;
+        color: #62686c;
+        font-weight: 700;
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+
+      .header .left-header p {
+        margin-top: 0;
+        margin-bottom: 0;
+        line-height: 1.2;
+        font-weight: bold;
+        color: #62686c;
+        font-size: 16px;
+      }
+
+      .header .left-header .left-bottom-header p {
+        font-size: 16px;
+        color: #000000;
+      }
+
+      .header .right-header .qrcode {
+        width: 140;
+        height: 140px;
+        border-radius: 14px;
+      }
+
+      .content {
+        padding: 15px 15px;
+      }
+
+      .photo-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .photo-section .photo-wrapper {
+        display: inline-block;
+      }
+
+      .photo-section .photo-wrapper > .photo-wrap {
+        display: inline-block;
+        padding: 2px;
+        border: 1px solid #000000;
+        font-size: 0;
+      }
+
+      .photo-section .photo-wrapper .passport-photo {
+        width: 140px;
+        height: 170px;
+      }
+
+      .photo-section .photo-wrapper > .applicant-name {
+        width: 140px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 20px;
+        margin-bottom: 10px;
+      }
+
+      .photo-section .notification {
+        font-size: 22px;
+        padding: 20px;
+        color: #f44336;
+        flex-basis: 327px;
+        margin-top: -35px;
+      }
+
+      .detail-section .detail-title {
+        margin-bottom: 1rem;
+        font-weight: bold;
+        font-size: 20px;
+        line-height: 22px;
+      }
+
+      .detail-section table {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #eeeeee;
+      }
+
+      .detail-section table tr {
+        border: 1px solid #eeeeee;
+      }
+
+      .detail-section table tr > td {
+        font-size: 16px;
+        line-height: 20px;
+        padding: 8px;
+      }
+
+      .detail-section table tr:nth-child(odd) {
+        background-color: #eeeeee;
+      }
+
+      .detail-section table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      .barcode-section {
+        margin-top: 50px;
+        margin-bottom: 4rem;
+      }
+
+      .barcode-section > .barcode {
+        width: 400px;
+        height: 50px;
+        margin-bottom: 15px;
+      }
+
+      .barcode-section > .corp-name,
+      .barcode-section > .created-time {
+        font-size: 20px;
+        line-height: 22px;
+        margin-bottom: 5px;
+        color: #2d2d2d;
+      }
+
+      .footer {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="pdf-container">
+      <div class="header">
+        <img src="${process.env.BASE_URL}/uploads/map.png" class="corp-map" />
+        <div class="left-header">
+          <div class="left-top-header">
+            <img
+              class="corp-logo"
+              src="${logoUrl}"
+              style="
+                max-width: 120px;
+                height: auto;
+                max-height: 100px;
+                margin-top: 25px;
+              "
+            />
+            <div>
+              <h3 class="corp-brand">Submitted Visa Application Form</h3>
+            </div>
+          </div>
+          <div class="left-bottom-header">
+            <p>Date: ${moment().format("MM/DD/YYYY")}</p>
+            <p>Application ID: ${application._id}</p>
+          </div>
+        </div>
+        <div class="right-header">
+          <img
+            class="qrcode"
+            src="${process.env.BASE_URL}/uploads/qrcodes/${qrcodeFileName}"
+          />
+        </div>
+      </div>
+      <div class="content">
+        <div class="photo-section">
+          <div class="photo-wrapper">
+            <div class="photo-wrap">
+              <img
+                src="${process.env.BASE_URL}/uploads/personal_photos/${person.personalPhoto}"
+                class="passport-photo"
+              />
+            </div>
+            <div class="applicant-name">
+              ${person.firstName} ${person.lastName}
+            </div>
+          </div>
+          <div class="notification">
+            Please note that this is not a Visa or permission to enter Iran,
+            this is just a recepit for the application you made.
+          </div>
+        </div>
+        <div class="detail-section">
+          <h4 class="detail-title">Application Details</h4>
+          <table>
+            <tr>
+              <td>Place of issue</td>
+              <td>${application.mission.name}</td>
+            </tr>
+            <tr>
+              <td>Name</td>
+              <td>${person.firstName}</td>
+            </tr>
+            <tr>
+              <td>Family Name</td>
+              <td>${person.lastName}</td>
+            </tr>
+            <tr>
+              <td>Father's Name</td>
+              <td>${person.fatherName}</td>
+            </tr>
+            <tr>
+              <td>DOB</td>
+              <td>${moment(person.birthday).format("MM/DD/YYYY")}</td>
+            </tr>
+            <tr>
+              <td>Document Type</td>
+              <td>${person.travelType.name}</td>
+            </tr>
+            <tr>
+              <td>Passport No</td>
+              <td>${person.passportNumber}</td>
+            </tr>
+            <tr>
+              <td>Expire Date</td>
+              <td>${moment(person.expireDate).format("MM/DD/YYYY")}</td>
+            </tr>
+            <tr>
+              <td>Type of Visa</td>
+              <td>
+                ${person.visaType.name} - ${person.visaType.stay_duration.name}
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="barcode-section">
+          <img
+            class="barcode"
+            src="${process.env.BASE_URL}/uploads/barcodes/${barcodeFileName}"
+          />
+          <div class="created-time">
+            ${moment(application.createdAt).format("MM/DD/YYYY")}
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="application-id" style="font-size: 20px; color: #000000">
+          ${application._id}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

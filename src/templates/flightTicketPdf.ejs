@@ -1,0 +1,913 @@
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Email</title>
+    <style type="text/css">
+      html,
+      body {
+        margin: 0px;
+        -webkit-print-color-adjust: exact;
+      }
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #fafafa;
+        font: 11px "Vazir";
+        font-family: "Vazir", sans-serif !important;
+      }
+      * {
+        font-family: "Vazir", sans-serif !important;
+        box-sizing: border-box;
+        -moz-box-sizing: border-box;
+      }
+      b,
+      strong,
+      th,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Vazir", sans-serif !important;
+      }
+      .page {
+        width: 205mm;
+        min-height: 283mm;
+        padding: 2mm;
+        margin: 7mm auto;
+        border: 1px #d3d3d3 solid;
+        background: white;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      }
+      .wrapper {
+        min-height: 270mm;
+        border: 3px solid #182f7b;
+        border-radius: 20px;
+        padding: 25px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        flex-direction: column;
+        position: relative;
+      }
+      .inner-body {
+        min-height: 205mm;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      @media print {
+        html,
+        body {
+          width: 210mm; /*min-height: 297mm;*/ /*min-height: 295mm;*/
+        }
+        .page {
+          margin: 0;
+          border: initial;
+          border-radius: initial;
+          width: initial;
+          min-height: initial;
+          box-shadow: initial;
+          background: initial;
+          page-break-after: always;
+        }
+        .inner-body {
+          min-height: 199mm;
+        }
+        .inner-body-fare-rule {
+          min-height: 260mm !important;
+        }
+        .wrapper {
+          min-height: 245mm;
+          padding-top: 0px !important;
+          padding-bottom: 0px !important;
+        }
+        .wrapper-print {
+          min-height: 290mm !important;
+          padding-top: 40px !important;
+        }
+      }
+      .title {
+        height: 27mm;
+      }
+      .body {
+        border: 2px solid #182f7b;
+        border-radius: 20px;
+        min-height: 235mm;
+        padding-top: 5mm;
+        position: relative;
+        margin-top: -15px;
+      }
+      .table {
+        width: 100%;
+        border-spacing: 3px;
+        table-layout: fixed;
+      }
+      .table th,
+      td {
+        font-size: 11px;
+        padding: 8px;
+        line-height: 14px;
+      }
+      .table th {
+        background-color: #f5f5f5;
+      }
+      .table td {
+        background-color: #ddd;
+      }
+      .center {
+        text-align: center;
+      }
+      .bold {
+        font-weight: bold;
+      }
+      .table td.theme2 {
+        background-color: #f5f5f5;
+      }
+      @media print {
+        .table-head-color {
+          background-color: #f5f5f5;
+          -webkit-print-color-adjust: exact;
+        }
+        .table-col-color {
+          background-color: #ddd;
+          -webkit-print-color-adjust: exact;
+        }
+        .farerule-title-td {
+          background-color: #192f7c;
+          -webkit-print-color-adjust: exact;
+        }
+        .bottom-airline-logo-table {
+          margin-left: -5px;
+          margin-bottom: -5px;
+        }
+        .inner-span {
+          height: 230mm;
+        }
+        .show-in-print {
+          display: block;
+        }
+        .show-in-email {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="book">
+      <div class="page">
+        <div class="wrapper">
+          <table style="width: 700px">
+            <tr>
+              <td style="width: 230px">
+                <table>
+                  <tr>
+                    <td style="padding: 0">
+                      <img
+                        style="
+                          height: 12mm;
+                          width: 12mm;
+                          border: 1px solid #bbb;
+                        "
+                        src="{{ qrcodeUrl }}"
+                        alt="QR Code"
+                      />
+                    </td>
+                    <td style="padding: 0">
+                      <img
+                        src="{{ eticketUrl }}"
+                        style="height: 12mm; width: 80px"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      colspan="2"
+                      style="
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        font-size: 17px;
+                        font-weight: bold;
+                        text-align: center;
+                        padding: 10px;
+                        padding-bottom: 10px;
+                        margin-bottom: 3px;
+                      "
+                    >
+                      {{ pnr }}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td>
+                <img src="{{ headerUrl }}" style="width: 500px" />
+              </td>
+            </tr>
+          </table>
+          <div class="body">
+            <div class="inner-body">
+              <img
+                style="width: 300px; margin-left: 5mm"
+                src="{{ passengerUrl }}"
+              />
+              <table
+                class="table"
+                style="padding-left: 5mm; padding-right: 5mm"
+              >
+                <colgroup>
+                  <col style="width: 120px" />
+                  <col style="width: 140px" />
+                  <col style="width: 140px" />
+                  <col style="width: 120px" />
+                  <col style="width: 124px" />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <td
+                      class="bold table-head-color"
+                      style="background-color: #eee"
+                    >
+                      ISSUED BY:
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="table-col-color"
+                      colspan="4"
+                    >
+                      {{#if isGlobal}}
+                      <span>{{ agentName }}, TEL: {{ agentPhone }}</span>
+                      {{/if}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="bold table-head-color"
+                      style="background-color: #eee"
+                    >
+                      PAX CONTACT
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-col-color"
+                      colspan="2"
+                    >
+                      {{#if isGlobal}}
+                      <span>{{ paxContactPhone }}</span>
+                      {{/if}}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-col-color"
+                      colspan="2"
+                    >
+                      {{#if isGlobal}}
+                      <span>{{ paxContactEmail }}</span>
+                      {{/if}}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table
+                class="table"
+                style="padding-left: 5mm; padding-right: 5mm; width: 100%"
+              >
+                <colgroup>
+                  <col style="width: 80px" />
+                  <col style="width: 80px" />
+                  <col style="width: 105px" />
+                  <col style="width: 125px" />
+                  <col style="width: 115px" />
+                  <col style="width: 125px" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th
+                      style="
+                        background-color: #eee;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                      colspan="2"
+                    >
+                      PASSENGER NAME
+                    </th>
+                    <th
+                      style="
+                        background-color: #eee;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      E-TICKET NO.
+                    </th>
+                    <th
+                      style="
+                        background-color: #eee;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      ID/PASSPORT NO.
+                    </th>
+                    <th
+                      style="
+                        background-color: #eee;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      FREQUENT FLYER NO.
+                    </th>
+                    <th
+                      style="
+                        background-color: #eee;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      FREE BAG
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each passengers}}
+                  <tr>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="table-col-color"
+                      colspan="2"
+                    >
+                      {{#if title}}
+                      {{ title }}.{{ lastName }} {{ firstName }}<br />
+                      {{else}}
+                      {{ paxType }}.{{ lastName }} {{ firstName }} Travelling
+                      with: {{ getParentName travelWithPaxSeq ../passengers }}
+                      {{/if}}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{#if ../isTimeLimit}}
+                        
+                      {{else}}
+                        {{#if eticketStrs}}
+                          {{#each eticketStrs }}
+                            {{ this }}
+                          {{/each}}
+                        {{else}}
+                          {{ generateRandTicketNo }}
+                        {{/if}}
+                      {{/if}}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{ additionalInfo.passportNumber }}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="center table-col-color"
+                    ></td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{ ../departSegmentCode }} -
+                      {{getBaggageWeight paxType ../baggageWeights ../accountType ../departFlight
+
+
+                      }}KG<br />
+                      {{#if ../isReturnWay}}
+                      {{ ../arrivalSegmentCode }} -
+                      {{getBaggageWeight paxType ../baggageWeights ../accountType ../arrivalFlight
+
+
+                      }}KG <br />
+                      {{/if}}
+                    </td>
+                  </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+              <img
+                style="width: 185px; margin-top: 13px; margin-left: 5mm"
+                src="{{ travelUrl }}"
+              />
+              <table
+                class="table"
+                style="padding-left: 5mm; padding-right: 5mm"
+              >
+                <colgroup>
+                  <col style="width: 30px" />
+                  <col style="width: 60px" />
+                  <col style="width: 185px" />
+                  <col style="width: 185px" />
+                  <col style="width: 80px" />
+                  <col style="width: 100px" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      CP
+                    </th>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      FLIGHT
+                    </th>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      DEPARTING
+                    </th>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      ARRIVING
+                    </th>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      CLASS
+                    </th>
+                    <th
+                      style="
+                        background-color: #f5f5f5;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="table-head-color"
+                    >
+                      STATUS
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each flightSegments}}
+                  <tr>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{getIndex @index}}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{ flightDesignator }}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="table-col-color"
+                    >
+                      {{ getDepartureCityName @index ../departFlight }} ({{
+                        departingAirport
+                      }}),
+                      {{getDepartureTerminal @index ../departFlight
+
+
+                      }}<br />{{ formatDate departureDateTimeStr }}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                      "
+                      class="table-col-color"
+                    >
+                      {{ getArrivalCityName @index ../departFlight }} ({{
+                        arrivalAirport
+                      }}),
+                      {{getArrivalTerminal @index ../departFlight
+
+
+                      }}<br />{{ formatDate arrivalDateTimeStr }}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                      "
+                      class="center table-col-color"
+                    >
+                      {{ rbdCode }}-<br />{{ cabinClassName }}
+                    </td>
+                    <td
+                      style="
+                        background-color: #ddd;
+                        font-size: 11px;
+                        padding: 8px;
+                        text-align: center;
+                        word-wrap: break-word;
+                      "
+                      class="center table-col-color"
+                    >
+                      <strong>{{ ../bkgStatus }}</strong>
+                    </td>
+                  </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+              <table>
+                <tr>
+                  <td style="padding: 0" width="150"></td>
+                  <td style="text-align: center">
+                    <table
+                      align="center"
+                      style="margin-left: 100px; width: 400px"
+                    >
+                      <tr align="center">
+                        <td
+                          colspan="2"
+                          class="bold table-head-color"
+                          style="background-color: #eee"
+                          width="200"
+                        >
+                          BOOKING DATE:
+                        </td>
+                        <td colspan="3" style="text-align: left">
+                          {{ formatDate bookedAt }}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {{#if isTimeLimit }}
+                <tr>
+                  <td style="padding: 0" width="150"></td>
+                  <td style="text-align: center">
+                    <table
+                      align="center"
+                      style="margin-left: 100px; width: 400px"
+                    >
+                      <tr align="center">
+                        <td
+                          colspan="2"
+                          class="bold table-head-color"
+                          style="background-color: #eee"
+                          width="200"
+                        >
+                          TIME LIMITED:
+                        </td>
+                        <td colspan="3" style="text-align: left">
+                          {{ releaseAt }}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {{/if}}
+              </table>
+            </div>
+            <table
+              class="bottom-airline-logo-table"
+              style="margin-left: -5px; margin-bottom: -5px; margin-top: 10px"
+            >
+              <tr>
+                <td style="padding: 0">
+                  <img src="{{ footerUrl }}" width="182px" height="122px" />
+                </td>
+                <td style="text-align: center"></td>
+              </tr>
+            </table>
+          </div>
+          <table style="width: 700px; page-break-inside: avoid">
+            <colgroup>
+              <col style="width: 233px" />
+              <col style="width: 233px" />
+              <col style="width: 234px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th style="text-align: left; padding-left: 10px">
+                  <a href="https://www.iranair.com">www.iranair.com</a>
+                </th>
+                <th style="text-align: center">
+                  <a href="https://ebooking.iranair.com/Rules/Passenger"
+                    >Passenger Rights</a
+                  >
+                </th>
+                <th style="text-align: right">
+                  <img src="{{ footer2Url }}" width="128px" height="28px" />
+                </th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="book">
+      <div class="page">
+        <div class="wrapper wrapper-print" style="padding-top: 45px">
+          <div class="body" style="min-height: 270mm; padding-top: 0">
+            <div
+              class="inner-body"
+              style="padding: 20px; padding-top: 0; min-height: 225mm"
+            >
+              <table style="width: 100%; margin-bottom: 20px">
+                <tr style="background-color: #ffffff">
+                  <td style="padding: 0px">
+                    <h2 style="margin-top: 15px; margin-bottom: 20px">
+                      Iran Air ticket rules and regulations
+                    </h2>
+                    <div style="display: flex; gap: 10px; padding-left: 25px">
+                      <div
+                        style="
+                          border: 1px solid gray;
+                          border-top-width: 0;
+                          border-bottom-width: 0;
+                          border-left-width: 0;
+                          border-right-width: 1px;
+                        "
+                      >
+                        <div style="margin-bottom: 10px; margin-right: 10px">
+                          Rebooking / Cancellation / Refund
+                        </div>
+                        <div>Name Change</div>
+                      </div>
+                      <div class="d-flex">
+                        <div style="margin-bottom: 10px">
+                          Contact Customer Service
+                        </div>
+                        <div>No Permitted</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+              <table style="font-size: 12px">
+                <colgroup>
+                  <col style="width: 20px" />
+                  <col />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <td colspan="2" style="padding: 2px">
+                      <h2>Terms and Conditions</h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">1.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      Passengers must check-in no less than 90 minutes prior to
+                      the scheduled flight departure time in domestic flights
+                      and 180 minutes on international flights. Gates close 30
+                      minutes prior to domestic flights and 45 minutes prior to
+                      international flights.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">2.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      IranAir schedules, types and details reflected in the
+                      ticket are not guaranteed and may substitute alternate
+                      aircraft, carrier or changes in schedules and alter or
+                      omit stopping point shown on the tickets.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">3.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      All IranAir domestic flights from/to Tehran will be
+                      operated from terminal 2 of Mehrabad airport (THR) and all
+                      international flights will be operated from/to Tehran Imam
+                      Khomeini airport (IKA).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">4.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      All passengers are obliged to hold their ID cards in
+                      domestic flight and passport and other travel documents in
+                      international flights. Passengers are responsible for the
+                      accuracy and authenticity of the documents.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">5.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      In case the information in ticket and ID document varies,
+                      passenger will not be accepted to board at airport.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">6.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      It’s necessary that ticket coupons must be used in
+                      sequence order; otherwise unused coupons are invalid to
+                      travel and only must be refunded.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">7.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      All departures and arrivals times are according to local
+                      times.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">8.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      No-show timeframe is 24 hours prior to IR domestic or
+                      international flights.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">9.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      In compliance with the baggage allowance mentioned in the
+                      tickets, each baggage must not exceed 23 kg in weight and
+                      158 cm in size.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">10.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      Maximum weight allowance of carry-on baggage is 5 kg in
+                      economy cabin and 7 kg in business cabin. The total
+                      dimensions must not exceed 115 cm.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">11.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      Dangerous goods are forbidden either in passenger’s
+                      carry-on or in checked baggage. (Ammunition, Fireworks,
+                      Matches and Lighter permitted on your person but not in
+                      baggage, Radioactive, Butane gas, Bleach, Peroxide, Acidic
+                      battery, Acid, Mercury, Petrol, Gasoline, Poison,
+                      Magnetized material and other dangerous goods)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">12.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      Passengers are advised not to include cash, perishable and
+                      fragile items in the checked baggage such as laptops,
+                      camera, business or identification documents etc. IranAir
+                      is not liable for loss, damage or delay or delay in
+                      delivery of such items.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px">13.</td>
+                    <td style="font-size: 12px; padding: 2px">
+                      Refunding an unused coupon is possible until 18 months
+                      after ticket issuance with consideration of all IranAir
+                      commercial policies, after this range it will be
+                      considered as disqualified and ticket will have no
+                      financial value.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 12px; padding: 2px"></td>
+                    <td style="font-size: 12px; padding: 2px">
+                      <b
+                        >Hope to see you again onboard on Iran Air future
+                        flights.</b
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <table
+              class="bottom-airline-logo-table"
+              style="margin-left: -5px; margin-bottom: -5px; margin-top: 10px"
+            >
+              <tr>
+                <td style="padding: 0">
+                  <img src="{{ footerUrl }}" width="182px" height="122px" />
+                </td>
+                <td style="text-align: center"></td>
+              </tr>
+            </table>
+          </div>
+          <table style="width: 700px; page-break-inside: avoid">
+            <colgroup>
+              <col style="width: 233px" />
+              <col style="width: 233px" />
+              <col style="width: 234px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th style="text-align: left; padding-left: 10px">
+                  <a href="https://www.iranair.com">www.iranair.com</a>
+                </th>
+                <th style="text-align: center">
+                  <a href="https://ebooking.iranair.com/Rules/Passenger"
+                    >Passenger Rights</a
+                  >
+                </th>
+                <th style="text-align: right">
+                  <img src="{{ footer2Url }}" width="128px" height="28px" />
+                </th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

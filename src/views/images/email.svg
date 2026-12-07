@@ -1,0 +1,22 @@
+<svg width="73" height="73" viewBox="0 0 73 73" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<g clip-path="url(#clip0_1_247)">
+		<g clip-path="url(#clip1_1_247)">
+			<g clip-path="url(#clip2_1_247)">
+				<path d="M72.8906 0.339844H0.890625V72.3398H72.8906V0.339844Z" fill="#F2F1FF" />
+				<path opacity="0.35" d="M50.1906 51.5399H23.5906C20.4423 51.5399 17.8906 48.9882 17.8906 45.8399V26.8399C17.8906 23.6916 20.4423 21.1399 23.5906 21.1399H50.1906C53.3389 21.1399 55.8906 23.6916 55.8906 26.8399V45.8399C55.8906 48.9882 53.3389 51.5399 50.1906 51.5399Z" fill="#4A3AFF" />
+				<path d="M32.9804 35.8934L17.8906 26.8399C17.8906 23.6916 20.4423 21.1399 23.5906 21.1399H50.1906C53.3389 21.1399 55.8906 23.6916 55.8906 26.8399L40.8008 35.8934C38.3935 37.3374 35.3877 37.3374 32.9804 35.8934Z" fill="#4A3AFF" />
+			</g>
+		</g>
+	</g>
+	<defs>
+		<clipPath id="clip0_1_247">
+			<rect x="0.890625" y="0.339844" width="72" height="72" rx="16" fill="white" />
+		</clipPath>
+		<clipPath id="clip1_1_247">
+			<rect width="72" height="72" fill="white" transform="translate(0.890625 0.339844)" />
+		</clipPath>
+		<clipPath id="clip2_1_247">
+			<rect width="72" height="72" fill="white" transform="translate(0.890625 0.339844)" />
+		</clipPath>
+	</defs>
+</svg>
